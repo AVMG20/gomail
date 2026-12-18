@@ -817,7 +817,7 @@ frontend.
 - **Chat model** (`openRouterModel`, default `openai/gpt-4o-mini`): used by
   `ImproveGrammar` and `SummarizeMessage`.
 - **Classifier** (`classifierModel`, default `typesafe/jev-1.13`, alias
-  `~typesafe/jev-latest`): uses the Decisions API (`POST /api/alpha/decisions`).
+  `~typesafe/jev-latest`): uses the Decisions API (`POST /api/v1/decisions`).
 
 `ListAIModels` works without a key. It returns every model with its price in
 USD per 1M tokens and is cached for an hour in memory and on disk.

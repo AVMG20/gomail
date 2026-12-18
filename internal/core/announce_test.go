@@ -16,7 +16,7 @@ import (
 func junkingOpenRouter(t *testing.T) *httptest.Server {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/alpha/decisions":
+		case "/v1/decisions":
 			var req struct {
 				Questions map[string]any `json:"questions"`
 				State     map[string]any `json:"state"`

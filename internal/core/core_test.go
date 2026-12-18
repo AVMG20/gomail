@@ -381,7 +381,7 @@ func TestLabelsSendAndNewMail(t *testing.T) {
 func fakeOpenRouter(t *testing.T) *httptest.Server {
 	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/alpha/decisions":
+		case "/v1/decisions":
 			var req struct {
 				Questions map[string]any `json:"questions"`
 				State     map[string]any `json:"state"`

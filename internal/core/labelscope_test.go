@@ -101,7 +101,7 @@ type questionServer struct {
 func newQuestionServer(t *testing.T) *questionServer {
 	q := &questionServer{}
 	q.Server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/alpha/decisions" {
+		if r.URL.Path != "/v1/decisions" {
 			w.WriteHeader(404)
 			return
 		}

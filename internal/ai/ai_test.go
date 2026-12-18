@@ -25,7 +25,7 @@ func newTestClient(t *testing.T, h http.HandlerFunc, key string) *Client {
 func TestDecisionsRequestShapeAndScores(t *testing.T) {
 	var got map[string]any
 	c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/alpha/decisions" || r.Header.Get("Authorization") != "Bearer sk-test" || r.Header.Get("X-Title") != "gomail" || r.Header.Get("HTTP-Referer") == "" {
+		if r.URL.Path != "/v1/decisions" || r.Header.Get("Authorization") != "Bearer sk-test" || r.Header.Get("X-Title") != "gomail" || r.Header.Get("HTTP-Referer") == "" {
 			t.Errorf("bad request %s %v", r.URL, r.Header)
 		}
 		json.NewDecoder(r.Body).Decode(&got)
